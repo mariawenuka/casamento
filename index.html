@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maria Vitória & Paulo Orides Neto | Lista de Casamento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --verde-oliva: #556b2f;
+      --verde-suave: #6b8e23;
+      --verde-claro: #f4f6f0;
+      --dourado: #c5a059;
+      --fundo: #fdfbf7;
+      --texto: #3a3a3a;
+      --cinza-suave: #e8e6e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--fundo);
+      color: var(--texto);
+      font-family: 'Montserrat', sans-serif;
+      padding: 20px;
+      line-height: 1.6;
+    }
+
+    /* Cabeçalho */
+    header {
+      text-align: center;
+      margin: 40px 0 30px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      color: var(--verde-oliva);
+      font-weight: 600;
+    }
+
+    .data {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      letter-spacing: 2px;
+      color: var(--dourado);
+      margin-top: 5px;
+    }
+
+    .subhead {
+      font-size: 0.95rem;
+      color: #666;
+      margin-top: 10px;
+    }
+
+    /* Card PIX - Nosso Novo Capítulo */
+    .special-card {
+      background: #ffffff;
+      border: 1px solid var(--cinza-suave);
+      border-top: 4px solid var(--verde-oliva);
+      border-radius: 12px;
+      max-width: 600px;
+      margin: 0 auto 40px auto;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    }
+
+    .special-card h2 {
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--verde-oliva);
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .btn-main {
+      background-color: var(--verde-oliva);
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      font-size: 0.9rem;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 500;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-main:hover {
+      background-color: var(--verde-suave);
+    }
+
+    .pix-details {
+      display: none;
+      margin-top: 25px;
+      padding-top: 20px;
+      border-top: 1px dashed var(--cinza-suave);
+    }
+
+    .pix-details img {
+      width: 180px;
+      height: 180px;
+      margin: 15px 0;
+      border: 1px solid var(--cinza-suave);
+      border-radius: 8px;
+      padding: 5px;
+    }
+
+    .pix-box {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 15px;
+      max-width: 450px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .pix-input {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid var(--cinza-suave);
+      border-radius: 6px;
+      font-size: 0.85rem;
+      background: var(--verde-claro);
+    }
+
+    /* Busca */
+    .search-container {
+      max-width: 400px;
+      margin: 0 auto 30px auto;
+      text-align: center;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 20px;
+      border: 1px solid var(--cinza-suave);
+      border-radius: 25px;
+      font-size: 0.9rem;
+      outline: none;
+      background: #fff;
+    }
+
+    .search-input:focus {
+      border-color: var(--verde-oliva);
+    }
+
+    /* Grade de Presentes */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 25px;
+      max-width: 1050px;
+      margin: 0 auto 50px auto;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--cinza-suave);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      color: var(--verde-oliva);
+      margin-bottom: 15px;
+      flex-grow: 1;
+    }
+
+    .btn-reserve {
+      background-color: var(--verde-oliva);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      width: 100%;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: background 0.3s;
+    }
+
+    .reserved-msg {
+      color: var(--verde-oliva);
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 8px;
+    }
+
+    /* Modal de Reserva */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.4);
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      max-width: 450px;
+      width: 90%;
+    }
+
+    .modal-content h3 {
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--verde-oliva);
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+    }
+
+    .modal-content input, .modal-content textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 12px;
+      border: 1px solid var(--cinza-suave);
+      border-radius: 6px;
+    }
+
+    /* Painel ADM */
+    .admin-section {
+      max-width: 950px;
+      margin: 60px auto 20px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      border: 1px solid var(--cinza-suave);
+    }
+
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      font-size: 0.85rem;
+    }
+
+    .admin-table th, .admin-table td {
+      border: 1px solid var(--cinza-suave);
+      padding: 10px;
+      text-align: left;
+    }
+
+    .admin-table th {
+      background: var(--verde-claro);
+      color: var(--verde-oliva);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.75rem;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      margin-right: 3px;
+    }
+
+    .btn-edit { background: var(--dourado); color: white; }
+    .btn-delete { background: #d9534f; color: white; }
+    .btn-toggle { background: var(--verde-oliva); color: white; }
+
+    .admin-box {
+      background: var(--verde-claro);
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom
